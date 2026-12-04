@@ -40,4 +40,4 @@ npm run dev
 
 ## Security review
 
-The deployed edge functions were reviewed against the OWASP API Top 10. Six findings were logged for live confirmation: [QA portfolio, DOBERMAN code review](https://github.com/TheApeAcademy/chmapz-qa/tree/main/products/doberman).
+The deployed edge functions were reviewed against the OWASP API Top 10. Six findings were logged for live confirmation: [QA portfolio, DOBERMAN code review](https://github.com/TheApeAcademy/qa-engineering-portfolio/tree/main/products/doberman).
