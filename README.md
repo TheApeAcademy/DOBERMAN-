@@ -1,73 +1,43 @@
-# React + TypeScript + Vite
+# DOBERMAN
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Multimodal deepfake and scam detection. DOBERMAN checks images, video, audio and text for signs of manipulation, and explains what it found, why, and how confident it is.
 
-Currently, two official plugins are available:
+**Live:** https://doberman-kappa.vercel.app · **Status:** built, being upgraded · Final-year project, BSc Cyber Security
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Modules
 
-## React Compiler
+| Module | What it does |
+|---|---|
+| **Eyes** | Deepfake and synthetic-media detection for images and video |
+| **Voice** | Voice-clone and scam-call analysis for audio |
+| **Text** and **Scam links** | AI-generated text signals and phishing-link analysis |
+| **Nose** | IoT and network vulnerability intelligence from CVE data |
+| **Breach** | Email breach check with hashed lookups and an action plan |
+| **News** | News feed with verification and a security briefing |
+| **Brain** | Security analyst chat |
+| **Browser extension** | Checks media from any page (`extension/`) |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the ESLint configuration
+React, TypeScript and Vite · Tailwind CSS · Three.js and GSAP · Supabase (Postgres, Auth, Edge Functions) · external detection and language-model APIs, called only from edge functions so keys never reach the browser.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/pages/            one page per module, plus dashboard, history and report
+supabase/functions/   13 edge functions (eyes-analyze, voice-analyze, text-analyze, scam-link-analyze, ...)
+supabase/migrations/  database schema
+extension/            browser extension (manifest, background and content scripts)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Run locally
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+cp .env.example .env.local   # add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
+npm run dev
 ```
+
+`npm run build` type-checks and builds; `npm run lint` runs ESLint.
+
+## Security review
+
+The deployed edge functions were reviewed against the OWASP API Top 10. Six findings were logged for live confirmation: [QA portfolio, DOBERMAN code review](https://github.com/TheApeAcademy/chmapz-qa/tree/main/products/doberman).
